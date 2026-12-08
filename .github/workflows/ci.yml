@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Dart
+        uses: dart-lang/setup-dart@v1
+        with:
+          sdk: 3.14.2
+
+      - name: Install the dependencies
+        run: dart pub get
+
+      - name: Check the formatting
+        run: dart format --output=none --set-exit-if-changed lib bin test
+
+      - name: Analyze
+        run: dart analyze
+
+      - name: Run the tests
+        run: dart test
+
+      - name: Run the program without keyboard input
+        run: dart run bin/tasks.dart --demo

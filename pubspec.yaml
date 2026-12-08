@@ -1,0 +1,11 @@
+name: ntg_tasks
+description: Fifteen introductory Dart exercises from the NTG school assignment, as a tested package.
+version: 1.0.0
+publish_to: none
+
+environment:
+  sdk: ^3.14.0
+
+dev_dependencies:
+  lints: ^6.0.0
+  test: ^1.26.0

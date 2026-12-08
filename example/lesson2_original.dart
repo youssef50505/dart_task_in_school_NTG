@@ -142,16 +142,8 @@ void main() {
   String? input10 = stdin.readLineSync();
   if (input10 != null && int.tryParse(input10) != null) {
     int parsedNum = int.parse(input10);
-    String? result;
-    if (parsedNum % 2 == 0) {
-      result = "Even";
-    } else {
-      result = "Odd";
-    }
-    
-    if (result != null) {
-      print("The number is $result");
-    }
+    final String result = parsedNum % 2 == 0 ? "Even" : "Odd";
+    print("The number is $result");
   } else {
     print("Invalid input.");
   }
