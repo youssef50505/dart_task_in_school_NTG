@@ -45,4 +45,4 @@ output window.
 ## Notes
 
 - Written in March 2026 while learning Flutter at NTG.
-- MIT licensed; see `LICENSE`.
+- MIT licensed, © 2026 Youssef Hassan. See `LICENSE`.
